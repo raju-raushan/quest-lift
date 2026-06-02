@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Network Security Config for QuestLift
+    ────────────────────────────────────────────────────────────────────────────
+    Required so the YouTube iframe WebView can:
+      1. Load https://www.youtube.com/iframe_api (system trust anchors)
+      2. Load cleartext http content served by some CDN edge nodes
+      3. Work correctly on Android 9+ which blocks cleartext by default
+
+    Note: The `youtube_player_flutter` package embeds an iframe that loads
+    scripts from *.youtube.com and *.ytimg.com. Both must be reachable.
+-->
+<network-security-config>
+
+    <!-- Trust system CAs for all domains (standard HTTPS - YouTube, Firebase, etc.) -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+
+    <!-- Explicit domain entries ensure WebView can always reach YouTube -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">youtube.com</domain>
+        <domain includeSubdomains="true">ytimg.com</domain>
+        <domain includeSubdomains="true">googlevideo.com</domain>
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <domain includeSubdomains="true">gstatic.com</domain>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+
+</network-security-config>

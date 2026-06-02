@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Get the current user's role from their document
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    // Check if the user is a mentor (faculty, coach, or manager)
+    function isMentor() {
+      return isAuthenticated() && (getUserRole() in ['faculty', 'coach', 'manager']);
+    }
+
+    // Rules for users collection
+    match /users/{userId} {
+      // Users can read and write their own profile
+      allow read, write: if isAuthenticated() && request.auth.uid == userId;
+      
+      // Mentors can read user profiles in their guild
+      allow read: if isMentor() && 
+        resource.data.guildName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.guildName;
+      
+      // Quests subcollection (nested)
+      match /quests/{questId} {
+        // Users can read/write their own quests
+        allow read, write: if isAuthenticated() && request.auth.uid == userId;
+        
+        // Mentors can manage quests of their guild members
+        allow read, write: if isMentor() && 
+          get(/databases/$(database)/documents/users/$(userId)).data.guildName == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.guildName;
+      }
+    }
+
+    // Rules for guilds collection (metadata about colleges/teams)
+    match /guilds/{guildName} {
+      allow read: if true; // Allow public read for guild selection during signup
+      allow write: if isMentor();
+    }
+
+    // Rules for organizations collection (centralized config/batches)
+    match /organizations/{orgName} {
+      allow read: if isAuthenticated();
+      allow write: if isMentor();
+      
+      match /{allPaths=**} {
+        allow read: if isAuthenticated();
+        allow write: if isMentor();
+      }
+    }
+    
+    // Global fallback for testing (remove if needed, but safe with auth check)
+     match /{document=**} {
+       allow read, write: if isAuthenticated() && request.time < timestamp.date(2027, 3, 23);
+     }
+  }
+}

@@ -1,0 +1,42 @@
+Page Done
+1. Welcome 
+2. SignUP
+3. Profile
+
+Remaining
+1. Create Account
+2. Profile setting
+3. Add quest
+4. Ongoing mission
+5. Location based mission
+6. Level up
+7. Dashboard
+8. Focus mode
+9. Authentication
+
+
+
+Yahan kuch interesting features hain jo aap add kar sakte hain:
+
+1. External Tech Integration (Import Quests)
+Aap API integration ke zariye user ke external achievements ko quests mein badal sakte hain:
+
+LeetCode Link: User apna LeetCode username daale. Agar wo ek "Medium" problem solve karta hai, toh QuestLift detect kare (via LeetCode API ya Web Scraping) aur use 300 XP mil jaye.
+
+GitHub Commit: Har daily commit par ek "Code Warrior" badge aur 50 XP mile.
+
+Wakatime Integration: Agar user ne 4 ghante coding ki, toh QuestLift automatically ek "Deep Work" quest complete mark kar de.
+
+2. Social & Multiplayer Quests
+Akela player jaldi bore ho sakta hai, isliye social features zaroori hain:
+
+Duo Quests: Aap aur aapka dost ek hi quest (e.g., 5km running) ko target karein. Jo pehle pahunchega use Bonus XP milega.
+
+Global Raids: Sunday ko ek "Global Goal" rakho—jaise "Sab milkar 10,000 problems solve karo." Agar goal poora hua, toh har participant ko rare title milega.
+
+3. Inventory & Shop (The Economy)
+XP sirf level up ke liye nahi, kharch karne ke liye bhi honi chahiye:
+
+Avatar Gear: XP se user apne profile ke liye neon skins, cool badges, ya profile backgrounds khareed sake.
+
+Skill Tree: User select kare ki wo "Software Engineer" banna chahta hai ya "Athlete." Uske according uske quests customize ho jayein.

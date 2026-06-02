@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "50369782899",
+    "project_id": "questlift",
+    "storage_bucket": "questlift.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:50369782899:android:ac839d2f41f3260c5d7606",
+        "android_client_info": {
+          "package_name": "com.example.quest_lift"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "50369782899-futetlkqc4jr6sinqq0ukrskaesijupj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.quest_lift",
+            "certificate_hash": "b725bcfa36dcc8aa19034fefe4c4149e4a0559a4"
+          }
+        },
+        {
+          "client_id": "50369782899-rfhbjikedbbnhicik2rtk75vp6inl9gn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhCAx4-pcX-bvuJhB4HjOae49ISXzgAQE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "50369782899-3v1phnhc6iji4s4hf2lcmetce112i6b9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "50369782899-50lpii72klf1369frapell3qb44mhqoh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.questLift"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

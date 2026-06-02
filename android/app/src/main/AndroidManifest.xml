@@ -1,0 +1,189 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ════════════════════════════════════════════════════════
+         PERMISSIONS
+         ════════════════════════════════════════════════════════ -->
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Location — required by geolocator (GPS button) and geo-link geofencing -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- Background location needed when the app checks geofence while minimised -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+
+    <!-- Alarm manager and local notifications -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- Required on Android 12+ to show full-screen intents over the lock screen
+         without triggering the system "Display over lock screen" permission dialog -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!-- Foreground service (flutter_foreground_task) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+        tools:ignore="ProtectedPermissions"/>
+
+    <!-- Read foreground app — requires user to grant in Special Access settings -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions"/>
+
+    <!-- Enumerate all installed packages (needed for the app-picker list) -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission"/>
+
+    <!-- Draw over other apps — lets the service snap focus back to QuestLift -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+
+    <!-- Show the persistent foreground-service notification (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <!-- Keep CPU on while service is monitoring -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <!-- ════════════════════════════════════════════════════════
+         APPLICATION
+         ════════════════════════════════════════════════════════ -->
+
+    <application
+        android:label="QuestLift"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:hardwareAccelerated="true"
+        tools:targetApi="31">
+
+        <!-- ── Foreground service (flutter_foreground_task v6) ───── -->
+        <service
+            android:name="com.pravera.flutter_foreground_task.service.ForegroundService"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <!--
+                Android 14 requires a human-readable description of why
+                specialUse is needed; without this the service won't start.
+            -->
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Focus mode app blocker — monitors foreground app to block distractions"/>
+        </service>
+
+        <!-- ── Main activity ──────────────────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:showOnLockScreen="true"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme"/>
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+        </activity>
+
+        <!-- Flutter embedding version -->
+        <meta-data android:name="flutterEmbedding" android:value="2"/>
+
+        <service
+            android:name="dev.fluttercommunity.plus.androidalarmmanager.AlarmService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <receiver
+            android:name="dev.fluttercommunity.plus.androidalarmmanager.AlarmBroadcastReceiver"
+            android:exported="false"/>
+        <receiver
+            android:name="dev.fluttercommunity.plus.androidalarmmanager.RebootBroadcastReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+    <!-- ════════════════════════════════════════════════════════
+         PACKAGE VISIBILITY  (Android 11+ / API 30+)
+
+         Without these entries, apps are hidden from:
+           • InstalledApps.getInstalledApps()
+           • The "Display over other apps" system settings page
+           • UsageStats results
+
+         We explicitly declare every intent / package category we
+         need to see.  QUERY_ALL_PACKAGES above covers the full list
+         for the picker, but the <queries> block is the correct
+         Play-Store-safe alternative when targeting API 30+.
+         ════════════════════════════════════════════════════════ -->
+
+    <queries>
+
+        <!-- Let the app launcher be visible (needed to start apps) -->
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+
+
+
+        <!-- Social / communication -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+
+        <!-- Text-processing (used by Flutter internals) -->
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+
+        <!-- Explicit popular packages so they appear in the system
+             "Display over other apps" list even before QUERY_ALL_PACKAGES
+             is evaluated by the OS -->
+        <package android:name="com.instagram.android"/>
+        <package android:name="com.facebook.katana"/>
+        <package android:name="com.facebook.orca"/>   <!-- Messenger -->
+        <package android:name="com.twitter.android"/>
+        <package android:name="com.snapchat.android"/>
+        <package android:name="com.google.android.youtube"/>
+        <package android:name="com.zhiliaoapp.musically"/> <!-- TikTok -->
+        <package android:name="com.ss.android.ugc.trill"/> <!-- TikTok alt -->
+        <package android:name="com.whatsapp"/>
+        <package android:name="org.telegram.messenger"/>
+        <package android:name="com.discord"/>
+        <package android:name="com.reddit.frontpage"/>
+        <package android:name="com.linkedin.android"/>
+        <package android:name="com.pinterest"/>
+        <package android:name="com.netflix.mediaclient"/>
+        <package android:name="com.amazon.avod.thirdpartyclient"/> <!-- Prime Video -->
+        <package android:name="com.spotify.music"/>
+        <package android:name="com.google.android.apps.youtube.music"/>
+        <package android:name="com.google.android.apps.maps"/>
+        <package android:name="com.google.android.gm"/>   <!-- Gmail -->
+        <package android:name="com.google.android.googlequicksearchbox"/>
+        <package android:name="com.android.chrome"/>
+        <package android:name="org.mozilla.firefox"/>
+        <package android:name="com.microsoft.teams"/>
+        <package android:name="com.Slack"/>
+        <package android:name="com.valvesoftware.android.steam.community"/>
+        <package android:name="com.pubg.imobile"/>
+        <package android:name="com.tencent.ig"/>          <!-- BGMI -->
+
+    </queries>
+
+</manifest>

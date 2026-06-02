@@ -1,0 +1,28 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "questlift",
+          "appId": "1:50369782899:android:ac839d2f41f3260c5d7606",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "questlift",
+          "configurations": {
+            "android": "1:50369782899:android:ac839d2f41f3260c5d7606",
+            "ios": "1:50369782899:ios:81f13a6bdf5fb9aa5d7606"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "nam5",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}
